@@ -39,6 +39,8 @@ set-option -g repeat-time 0
 # switch sessions using fzf
 bind-key h display-popup -E "tmux list-sessions -F '#{session_activity} #{session_name}' | sort -r | cut -d' ' -f2- | grep -v \"^$(tmux display-message -p '#S')\$\" | fzf --reverse | xargs tmux switch-client -t"
 
+bind B run-shell "~/sync/setup/scripts/tmux_letterbox.sh 100"
+
 ✴️# fix default mouse drag
 unbind -T copy-mode MouseDragEnd1Pane
 
